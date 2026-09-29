@@ -19,7 +19,7 @@ streamlit run churn_app.py     # launch the app
 Then verify everything works:
 
 ```bash
-python -m pytest test_churn.py -v      # 30 tests
+python -m pytest test_churn.py -v     
 ```
 
 ## Project structure
