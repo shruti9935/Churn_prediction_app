@@ -5,22 +5,37 @@
     "Balance",
     "Satisfaction Score",
     "EstimatedSalary",
-    "Gender"
+    "CreditScore",
+    "NumOfProducts",
+    "IsActiveMember",
+    "HasCrCard",
+    "Gender",
+    "Geography"
   ],
   "numeric": [
     "Age",
     "Tenure",
     "Balance",
     "Satisfaction Score",
-    "EstimatedSalary"
+    "EstimatedSalary",
+    "CreditScore",
+    "NumOfProducts",
+    "IsActiveMember",
+    "HasCrCard"
   ],
   "categorical": [
-    "Gender"
+    "Gender",
+    "Geography"
   ],
   "categories": {
     "Gender": [
       "Female",
       "Male"
+    ],
+    "Geography": [
+      "France",
+      "Germany",
+      "Spain"
     ]
   },
   "defaults": {
@@ -29,7 +44,12 @@
     "Balance": 97819.36,
     "Satisfaction Score": 3.0,
     "EstimatedSalary": 99128.13,
-    "Gender": "Male"
+    "CreditScore": 652.0,
+    "NumOfProducts": 1.0,
+    "IsActiveMember": 1.0,
+    "HasCrCard": 1.0,
+    "Gender": "Male",
+    "Geography": "France"
   },
   "ranges": {
     "Age": [
@@ -51,10 +71,26 @@
     "EstimatedSalary": [
       106.67,
       199992.48
+    ],
+    "CreditScore": [
+      350.0,
+      850.0
+    ],
+    "NumOfProducts": [
+      1.0,
+      4.0
+    ],
+    "IsActiveMember": [
+      0.0,
+      1.0
+    ],
+    "HasCrCard": [
+      0.0,
+      1.0
     ]
   },
-  "threshold": 0.5,
-  "model": "Logistic Regression",
+  "threshold": 0.46,
+  "model": "XGBoost",
   "trained_rows": 6399,
   "excluded_columns": [
     "Complain",

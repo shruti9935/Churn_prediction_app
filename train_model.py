@@ -8,8 +8,8 @@ encoding and scaling -- is baked into a single sklearn Pipeline. The app never
 transforms anything itself, so training and serving cannot drift apart.
 
 Usage:
-    python train_model.py                       # basic feature set (default)
-    python train_model.py --rich                # adds the stronger columns
+    python train_model.py                       # full feature set (default, shipped model)
+    python train_model.py --basic               # only the six original CSV columns
     python train_model.py --data path/to.csv
 """
 
@@ -124,7 +124,8 @@ def best_threshold(pipe, X, y):
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default="Customer-Churn-Records.csv")
-    parser.add_argument("--rich", action="store_true", help="use the extended feature set")
+    parser.add_argument("--basic", action="store_true", help="only the six original columns")
+    parser.add_argument("--rich", action="store_true", help=argparse.SUPPRESS)  # old flag, now the default
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -140,8 +141,8 @@ def main() -> None:
     if TARGET not in df.columns:
         raise SystemExit(f"'{TARGET}' column missing from {csv}")
 
-    numeric = RICH_NUMERIC if args.rich else BASIC_NUMERIC
-    categorical = RICH_CATEGORICAL if args.rich else BASIC_CATEGORICAL
+    numeric = BASIC_NUMERIC if args.basic else RICH_NUMERIC
+    categorical = BASIC_CATEGORICAL if args.basic else RICH_CATEGORICAL
     features = numeric + categorical
 
     missing = [c for c in features if c not in df.columns]
@@ -228,10 +229,16 @@ def main() -> None:
         "excluded_columns": LEAKY_OR_ID_COLUMNS,
     }
 
+    # A small, fixed sample of TRAINING rows used as the SHAP background, so
+    # the retention assistant explains each prediction against "a typical
+    # customer" from the data the model actually learned from.
+    background = X_train.sample(n=min(100, len(X_train)), random_state=args.seed)
+    background.to_csv("shap_background.csv", index=False)
+
     joblib.dump(pipe, "churn_pipeline.pkl")
     Path("model_metrics.json").write_text(json.dumps(results, indent=2))
     Path("feature_schema.json").write_text(json.dumps(schema, indent=2))
-    print("\nWrote churn_pipeline.pkl, model_metrics.json, feature_schema.json")
+    print("\nWrote churn_pipeline.pkl, model_metrics.json, feature_schema.json, shap_background.csv")
 
 
 if __name__ == "__main__":

@@ -11,3 +11,7 @@ __pycache__/
 
 # Dataset is downloaded, not vendored (see README)
 Customer-Churn-Records.csv
+
+# API keys
+.env
+.streamlit/secrets.toml

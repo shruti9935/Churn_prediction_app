@@ -24,13 +24,17 @@ def sample_frame(n=4):
     """A small upload using the exact column names from the README."""
     rows = [
         {"Gender": "Female", "Age": 42, "CustomerId": 15634602, "Tenure": 2,
-         "Balance": 1115.0, "Satisfaction Score": 2, "EstimatedSalary": 101348.88},
+         "Balance": 1115.0, "Satisfaction Score": 2, "EstimatedSalary": 101348.88,
+         "CreditScore": 619, "Geography": "France", "NumOfProducts": 1, "HasCrCard": 1, "IsActiveMember": 1},
         {"Gender": "Male", "Age": 36, "CustomerId": 15647311, "Tenure": 1,
-         "Balance": 0.0, "Satisfaction Score": 1, "EstimatedSalary": 112542.58},
+         "Balance": 0.0, "Satisfaction Score": 1, "EstimatedSalary": 112542.58,
+         "CreditScore": 608, "Geography": "Spain", "NumOfProducts": 1, "HasCrCard": 0, "IsActiveMember": 1},
         {"Gender": "Male", "Age": 25, "CustomerId": 15619304, "Tenure": 8,
-         "Balance": 125510.0, "Satisfaction Score": 5, "EstimatedSalary": 79084.10},
+         "Balance": 125510.0, "Satisfaction Score": 5, "EstimatedSalary": 79084.10,
+         "CreditScore": 502, "Geography": "France", "NumOfProducts": 3, "HasCrCard": 1, "IsActiveMember": 0},
         {"Gender": "Female", "Age": 70, "CustomerId": 15701354, "Tenure": 4,
-         "Balance": 0.0, "Satisfaction Score": 1, "EstimatedSalary": 93826.63},
+         "Balance": 0.0, "Satisfaction Score": 1, "EstimatedSalary": 93826.63,
+         "CreditScore": 699, "Geography": "France", "NumOfProducts": 2, "HasCrCard": 0, "IsActiveMember": 0},
     ]
     return pd.DataFrame(rows[:n])
 
@@ -107,7 +111,8 @@ def test_gender_changes_the_prediction():
 # ---------------------------------------------------------------------------
 def test_exact_names_match():
     mapping, missing = core.match_columns(
-        ["Gender", "Age", "Tenure", "Balance", "Satisfaction Score", "EstimatedSalary"],
+        ["Gender", "Age", "Tenure", "Balance", "Satisfaction Score", "EstimatedSalary",
+         "CreditScore", "Geography", "NumOfProducts", "HasCrCard", "IsActiveMember"],
         schema["features"],
     )
     assert missing == []
@@ -116,7 +121,8 @@ def test_exact_names_match():
 
 def test_case_and_punctuation_variants_match():
     mapping, missing = core.match_columns(
-        ["gender", "AGE", "tenure", "balance", "satisfaction_score", "estimated salary"],
+        ["gender", "AGE", "tenure", "balance", "satisfaction_score", "estimated salary",
+         "credit_score", "GEOGRAPHY", "num of products", "has_cr_card", "Is Active Member"],
         schema["features"],
     )
     assert missing == [], f"failed to match tolerant spellings: {missing}"
